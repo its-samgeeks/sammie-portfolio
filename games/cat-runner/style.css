@@ -1,0 +1,277 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  overflow:hidden;
+  background:#dff6ff;
+  font-family:Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+#game{
+  position:relative;
+  width:1000px;
+  height:500px;
+  overflow:hidden;
+  background:linear-gradient(#c8f0ff,#fdf6e3);
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Background */
+.sky{
+  position:absolute;
+  width:100%;
+  height:100%;
+}
+
+.clouds{
+  position:absolute;
+  width:200%;
+  height:120px;
+  background:
+    radial-gradient(circle at 20% 50%, white 30px, transparent 31px),
+    radial-gradient(circle at 25% 50%, white 40px, transparent 41px),
+    radial-gradient(circle at 30% 50%, white 30px, transparent 31px);
+  opacity:0.7;
+  animation:cloudMove 40s linear infinite;
+}
+
+@keyframes cloudMove{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+.trees{
+  position:absolute;
+  bottom:100px;
+  width:200%;
+  height:150px;
+  background:
+    repeating-linear-gradient(
+      to right,
+      transparent 0 100px,
+      #9ad0a0 100px 150px
+    );
+  animation:treeMove 10s linear infinite;
+  opacity:0.5;
+}
+
+@keyframes treeMove{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+.ground{
+  position:absolute;
+  bottom:0;
+  width:200%;
+  height:100px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #ffcf96,
+      #ffcf96 20px,
+      #ffbb70 20px,
+      #ffbb70 40px
+    );
+  animation:groundMove 2s linear infinite;
+}
+
+@keyframes groundMove{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* Cat */
+#cat{
+  position:absolute;
+  width:70px;
+  height:70px;
+  left:120px;
+  bottom:100px;
+  background:#ffb6b9;
+  border-radius:20px;
+  animation:run 0.4s infinite alternate;
+  z-index:10;
+}
+
+@keyframes run{
+  from{transform:translateY(0);}
+  to{transform:translateY(-4px);}
+}
+
+.face{
+  position:absolute;
+  width:100%;
+  top:20px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+.eye{
+  width:8px;
+  height:8px;
+  background:black;
+  border-radius:50%;
+}
+
+.ear{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#ff9aa2;
+  top:-8px;
+  transform:rotate(45deg);
+}
+
+.left{
+  left:10px;
+}
+
+.right{
+  right:10px;
+}
+
+.tail{
+  position:absolute;
+  width:35px;
+  height:10px;
+  background:#ff9aa2;
+  right:-20px;
+  top:25px;
+  border-radius:10px;
+  transform-origin:left center;
+  animation:tailWag 0.3s infinite alternate;
+}
+
+@keyframes tailWag{
+  from{transform:rotate(20deg);}
+  to{transform:rotate(-20deg);}
+}
+
+/* Obstacles */
+.obstacle{
+  position:absolute;
+  bottom:100px;
+  border-radius:10px;
+}
+
+.block{
+  width:40px;
+  height:40px;
+  background:#8ec5ff;
+}
+
+.yarn{
+  width:40px;
+  height:40px;
+  background:#ff85a2;
+  border-radius:50%;
+}
+
+.duck{
+  width:50px;
+  height:35px;
+  background:#ffe066;
+}
+
+.car{
+  width:60px;
+  height:30px;
+  background:#7ae582;
+}
+
+.plush{
+  width:45px;
+  height:50px;
+  background:#cdb4db;
+}
+
+/* UI */
+#score{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:50px;
+  color:white;
+  font-weight:bold;
+  text-shadow:2px 2px 10px rgba(0,0,0,0.3);
+}
+
+#highScore{
+  position:absolute;
+  top:20px;
+  right:20px;
+  color:white;
+  font-size:20px;
+}
+
+/* Overlay */
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.45);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  z-index:100;
+}
+
+.overlay h1{
+  font-size:60px;
+  margin-bottom:20px;
+}
+
+.overlay p{
+  font-size:24px;
+}
+
+.hidden{
+  display:none;
+}
+
+button{
+  margin-top:20px;
+  padding:15px 30px;
+  border:none;
+  border-radius:10px;
+  background:#ffe066;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* Particles */
+.particle{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  animation:particle 0.6s forwards;
+}
+
+@keyframes particle{
+  to{
+    transform:translateY(-40px) scale(0);
+    opacity:0;
+  }
+}
+
+@media(max-width:1000px){
+  #game{
+    width:100vw;
+    height:100vh;
+    border-radius:0;
+  }
+}

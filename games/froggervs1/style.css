@@ -1,0 +1,302 @@
+:root {
+    --grid-size: 40px;
+    --cols: 13;
+    --rows: 13;
+    --board-width: calc(var(--grid-size) * var(--cols));
+    --board-height: calc(var(--grid-size) * var(--rows));
+    
+    /* Playful Pastel Palette */
+    --bg-dark: #1a1c2e;
+    --ui-panel: #282a45;
+    --color-grass: #5cd677;
+    --color-road: #3a3d52;
+    --color-river: #4ba3e3;
+    --color-safe: #ffd166;
+    --color-text: #f8f9fa;
+    --color-accent: #ff477e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--color-text);
+    overflow: hidden;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: var(--board-width);
+    padding: 10px;
+}
+
+/* UI Panel */
+#ui-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--ui-panel);
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    margin-bottom: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.score-box {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.score-box span {
+    color: var(--color-safe);
+}
+
+/* Screen Wrapper & Board */
+#screen-wrapper {
+    position: relative;
+    width: var(--board-width);
+    height: var(--board-height);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+    background-color: #111;
+}
+
+#game-board {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* FX Canvas overlaying everything safely */
+#fx-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Static & Dynamic Lanes */
+.lane {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: var(--grid-size);
+}
+.lane.grass { background-color: var(--color-grass); box-shadow: inset 0 -2px 6px rgba(0,0,0,0.15); }
+.lane.road { background-color: var(--color-road); border-bottom: 1px dashed rgba(255,255,255,0.1); }
+.lane.river { background-color: var(--color-river); }
+.lane.goal { background-color: var(--color-safe); box-shadow: inset 0 -4px 8px rgba(0,0,0,0.2); }
+
+/* Decorative Lily Pads */
+.lilypad {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #48b461;
+    border-radius: 50%;
+    top: 8px;
+}
+.lilypad::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 4px;
+    width: 0; height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 8px solid var(--color-safe);
+}
+
+/* FIX: Absolute coordinates relative to their parent lane */
+.entity {
+    position: absolute !important;
+    top: 3px;
+    height: calc(var(--grid-size) - 6px);
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    z-index: 3;
+}
+
+/* Vehicles */
+.entity.car { width: 45px; border-radius: 8px; }
+.entity.truck { width: 75px; border-radius: 6px; }
+.entity.van { width: 55px; border-radius: 10px; }
+
+/* Vehicle Windows Accent */
+.entity.car::before, .entity.truck::before, .entity.van::before {
+    content: '';
+    position: absolute;
+    top: 4px; left: 8px; right: 8px; bottom: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+/* Logs */
+.entity.log {
+    background: #8b5a2b;
+    border-radius: 14px;
+    box-shadow: inset 0 3px 6px rgba(255,255,255,0.2), 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* The Frog (Kept absolute to the entire game board grid) */
+#frog {
+    position: absolute;
+    width: calc(var(--grid-size) - 10px);
+    height: calc(var(--grid-size) - 10px);
+    background: #4ade80;
+    border-radius: 50% 50% 40% 40%;
+    z-index: 5;
+    transition: transform 0.1s linear;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Frog Sub-features */
+.frog-eye {
+    position: absolute;
+    top: -2px;
+    width: 10px;
+    height: 10px;
+    background: #4ade80;
+    border-radius: 50%;
+}
+.frog-eye::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 5px; height: 5px;
+    background: #111;
+    border-radius: 50%;
+}
+.frog-eye.left { left: 4px; }
+.frog-eye.right { right: 4px; }
+
+.frog-mouth {
+    position: absolute;
+    bottom: 6px; left: 25%;
+    width: 50%; height: 3px;
+    background: #166534;
+    border-radius: 2px;
+}
+
+/* Animation Classes */
+.idle-bounce {
+    animation: idleBounce 1.2s infinite ease-in-out;
+}
+
+@keyframes idleBounce {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.05, 0.95) translateY(1px); }
+}
+
+.hop-anim {
+    animation: hopAction 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes hopAction {
+    0% { transform: scale(1.2, 0.7); }
+    50% { transform: scale(0.9, 1.3) translateY(-8px); }
+    100% { transform: scale(1, 1); }
+}
+
+.death-anim {
+    animation: ghostExit 0.4s ease-out forwards;
+}
+
+@keyframes ghostExit {
+    0% { transform: scale(1) rotate(0deg); opacity: 1; background: red; }
+    100% { transform: scale(2) rotate(180deg); opacity: 0; }
+}
+
+/* Mobile Layout Controls */
+#mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.ctrl-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.ctrl-btn {
+    width: 60px;
+    height: 50px;
+    background-color: var(--ui-panel);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 1.3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px;
+    touch-action: manipulation;
+}
+
+.ctrl-btn:active {
+    background-color: var(--color-accent);
+}
+
+#controls-guide {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #64748b;
+    text-align: center;
+}
+
+/* Screen Effects */
+.flash-effect {
+    animation: screenFlash 0.2s ease-out;
+}
+@keyframes screenFlash {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.8); }
+}
+
+.shake-effect {
+    animation: screenShake 0.3s linear;
+}
+@keyframes screenShake {
+    0%, 100% { transform: translate(0, 0); }
+    20%, 60% { transform: translate(-4px, 4px); }
+    40%, 80% { transform: translate(4px, -4px); }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --grid-size: 28px;
+    }
+    #mobile-controls {
+        display: flex;
+    }
+    #controls-guide {
+        display: none;
+    }
+}

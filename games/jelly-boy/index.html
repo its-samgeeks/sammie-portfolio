@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neon Jelly Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menu">
+  <h1>NEON JELLY</h1>
+  <p>Infinite Procedural Platformer</p>
+  <button id="startBtn">START</button>
+</div>
+
+<div id="hud">
+  <div>Coins: <span id="coins">0</span></div>
+  <div>Distance: <span id="distance">0</span>m</div>
+</div>
+
+<div id="gameOver">
+  <h1>GAME OVER</h1>
+  <button onclick="restartGame()">RESTART</button>
+</div>
+
+<canvas id="game"></canvas>
+
+<div id="mobileControls">
+  <button id="leftBtn">◀</button>
+  <button id="jumpBtn">▲</button>
+  <button id="rightBtn">▶</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

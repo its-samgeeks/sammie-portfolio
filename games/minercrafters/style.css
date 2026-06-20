@@ -1,0 +1,543 @@
+/* ==========================================================================
+   PRIMARY ENVIRONMENT & RESET RULES
+   ========================================================================== */
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Courier New', Courier, monospace;
+    user-select: none;
+    -webkit-user-select: none;
+    color: #fff;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Structural Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   OVERLAY SYSTEMS (MENUS, PAUSE, DEATH SCREENS)
+   ========================================================================== */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#mainMenu {
+    background: radial-gradient(circle, #242424 0%, #050505 100%);
+}
+
+#pauseMenu {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+#deathScreen {
+    background: rgba(60, 0, 0, 0.92);
+}
+
+.menu-box {
+    background: rgba(10, 10, 10, 0.9);
+    border: 4px solid #3a3a3a;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 340px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.menu-box.critical-border {
+    border-color: #aa2222;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+}
+
+h1 {
+    margin-top: 0;
+    color: #85ff43;
+    font-size: 2.4em;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px #000;
+}
+
+h1.critical-text {
+    color: #ff3333;
+    text-shadow: 3px 3px #200000;
+}
+
+#scoreDisplay {
+    font-size: 1.1em;
+    margin: 20px 0;
+    color: #ddd;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+/* Interactive Input States */
+button {
+    background: #333;
+    color: #fff;
+    border: 2px solid #555;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 0;
+    width: 100%;
+    border-radius: 6px;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+    background: #444;
+    border-color: #85ff43;
+}
+
+#deathScreen button:hover {
+    border-color: #ff3333;
+}
+
+/* ==========================================================================
+   HEADS UP DISPLAY (HUD) COMPONENTS
+   ========================================================================== */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* Crosshair Center Reticle */
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#crosshair::before, 
+#crosshair::after {
+    content: '';
+    position: absolute;
+    background: #ffffff;
+    mix-blend-mode: difference;
+}
+
+#crosshair::before {
+    width: 16px;
+    height: 2px;
+}
+
+#crosshair::after {
+    width: 2px;
+    height: 16px;
+}
+
+/* Statistics Monitor Overlay */
+.info-panel {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(15, 15, 15, 0.75);
+    border: 1px solid #333;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    min-width: 180px;
+}
+
+.panel-header {
+    color: #85ff43;
+    font-weight: bold;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 4px;
+}
+
+/* Minimap Boundary Box */
+#minimapContainer {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: 3px solid #2a2a2a;
+    background: #000;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+#minimap {
+    width: 120px;
+    height: 120px;
+    display: block;
+}
+
+/* Vital Status Progression Channels */
+.status-bars-wrapper {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 40px;
+}
+
+.stat-bar-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-bar-group label {
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+    color: #aaa;
+}
+
+.bar-container {
+    background: #1a1a1a;
+    border: 2px solid #444;
+    width: 170px;
+    height: 14px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.bar-fill {
+    height: 100%;
+    width: 100%;
+    transition: width 0.2s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+#healthFill {
+    background: linear-gradient(90deg, #cc2222 0%, #ff3a3a 100%);
+}
+
+#hungerFill {
+    background: linear-gradient(90deg, #dd8800 0%, #ffaa00 100%);
+}
+
+/* Experience Metric Calibrator */
+#xpCalibratorLayout {
+    position: absolute;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+#xpBarContainer {
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+    width: 390px;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#xpFill {
+    background: #33ff33;
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+#xpLevelDisplay {
+    color: #33ff33;
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 1px 1px 2px #000;
+}
+
+/* Master Core Hotbar HUD */
+#hotbarContainer {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    background: rgba(10, 10, 10, 0.85);
+    padding: 6px;
+    border: 3px solid #2c2c2c;
+    border-radius: 8px;
+    gap: 5px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+}
+
+/* ==========================================================================
+   STORAGE SYSTEMS & CONTAINER WINDOWS INTERFACES
+   ========================================================================== */
+#containerWindowsOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 90;
+    background: rgba(5, 5, 5, 0.4);
+    pointer-events: auto;
+}
+
+.game-window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #242424;
+    border: 4px solid #141414;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.9);
+}
+
+.window-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 8px;
+    color: #bbb;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* Universal Shared Slot Geometry */
+.slot {
+    width: 48px;
+    height: 48px;
+    background: #161616;
+    border: 3px solid #404040;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.1s, border-color 0.1s;
+}
+
+.slot:hover {
+    background: #222222;
+    border-color: #777777;
+}
+
+.slot.selected {
+    border-color: #85ff43;
+    background: #202b18;
+    box-shadow: inset 0 0 8px rgba(133, 255, 67, 0.3);
+}
+
+.item-icon {
+    font-size: 24px;
+    pointer-events: none;
+}
+
+.item-count {
+    position: absolute;
+    bottom: 2px;
+    right: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000, -1px -1px 2px #000;
+    pointer-events: none;
+}
+
+/* Close UI Elements */
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #882222;
+    border: none;
+    color: white;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 0;
+    transition: background 0.1s;
+}
+
+.close-btn:hover {
+    background: #cc3333;
+}
+
+/* ==========================================================================
+   SPECIFIC MANAGEMENT SCREEN LAYOUT SPECIFICATIONS
+   ========================================================================== */
+.grid-container {
+    display: grid;
+    gap: 5px;
+}
+
+/* 1. Player Complex Cargo Layout */
+#inventoryWindow {
+    min-width: 520px;
+}
+
+.inventory-split-layout {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.inv-section-title {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.inv-section-title.alignment-center {
+    text-align: center;
+    margin-top: 15px;
+}
+
+#armorGrid {
+    grid-template-rows: repeat(4, 1fr);
+}
+
+#mainInvGrid {
+    grid-template-columns: repeat(9, 1fr);
+}
+
+#containerHotbarGrid {
+    grid-template-columns: repeat(9, 1fr);
+    justify-content: center;
+}
+
+/* 2. Processing Framework (Furnace & Crafting Workbench) */
+.processing-layout {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    justify-content: center;
+    padding: 10px 20px;
+}
+
+.processing-layout.column-flow {
+    flex-direction: column;
+    gap: 15px;
+}
+
+.furnace-chambers-stack {
+    display: flex;
+    flex-direction: column;
+}
+
+.chamber-spacer {
+    height: 12px;
+}
+
+.arrow-indicator {
+    font-size: 28px;
+    color: #444;
+    font-weight: bold;
+    user-select: none;
+}
+
+.arrow-indicator.active {
+    color: #ffaa00;
+    text-shadow: 0 0 10px rgba(255,170,0,0.5);
+}
+
+.arrow-indicator.active-green {
+    color: #85ff43;
+}
+
+#craftingGrid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* 3. Enchanting Crypt Architecture */
+.altar-input-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#enchantBtn {
+    width: auto;
+    white-space: nowrap;
+    padding: 12px 20px;
+}
+
+#enchantStatus {
+    font-size: 12px;
+    color: #888;
+    background: #1a1a1a;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid #2a2a2a;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* ==========================================================================
+   DYNAMIC DRAGGING FLOATING ELEMENT PROXY
+   ========================================================================== */
+#draggingItemProxy {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    box-shadow: 4px 8px 16px rgba(0,0,0,0.5);
+}
+
+.proxy-icon {
+    font-size: 24px;
+}
+
+#draggingCountProxy {
+    position: absolute;
+    bottom: 2px;
+    right: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000;
+}

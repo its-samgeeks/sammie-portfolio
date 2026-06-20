@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cat Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game">
+
+  <!-- Background Layers -->
+  <div class="sky"></div>
+  <div class="clouds"></div>
+  <div class="trees"></div>
+  <div class="ground"></div>
+
+  <!-- Score -->
+  <div id="score">0</div>
+  <div id="highScore">High Score: 0</div>
+
+  <!-- Cat -->
+  <div id="cat">
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="face">
+      <div class="eye"></div>
+      <div class="eye"></div>
+    </div>
+    <div class="tail"></div>
+  </div>
+
+  <!-- Obstacles -->
+  <div id="obstacles"></div>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="overlay">
+    <h1>🐱 Cat Runner</h1>
+    <p>Press SPACE or TAP to Start</p>
+  </div>
+
+  <!-- Game Over -->
+  <div id="gameOverScreen" class="overlay hidden">
+    <h1>Game Over</h1>
+    <p id="finalScore">Score: 0</p>
+    <button id="restartBtn">Restart</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

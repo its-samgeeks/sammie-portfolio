@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voxel Craft Extended - Ultimate Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="mainMenu" class="overlay">
+        <div class="menu-box">
+            <h1>VOXEL CRAFT EXTENDED</h1>
+            <button id="newGameBtn">New World Sandbox</button>
+            <button id="loadGameBtn" class="hidden">Load Protected Save State</button>
+        </div>
+    </div>
+
+    <div id="pauseMenu" class="overlay hidden">
+        <div class="menu-box">
+            <h1>GAME PAUSED</h1>
+            <button id="resumeGameBtn">Resume Flight Simulation</button>
+            <button id="saveQuitBtn">Save Assets & Quit</button>
+        </div>
+    </div>
+
+    <div id="deathScreen" class="overlay hidden">
+        <div class="menu-box critical-border">
+            <h1 class="critical-text">YOU DIED</h1>
+            <p id="scoreDisplay"></p>
+            <button id="respawnBtn">Respawn Capsule</button>
+        </div>
+    </div>
+
+    <div id="hud" class="hidden">
+        <div id="crosshair"></div>
+        
+        <div class="info-panel">
+            <div class="panel-header">VOXEL CRAFT PRO ENGINE</div>
+            <div>XYZ: <span id="posDisplay">0, 0, 0</span></div>
+            <div>Phase: <span id="timeDisplay">Day (0)</span></div>
+            <div>Blocks Mined: <span id="statBroken">0</span></div>
+            <div>Hostiles Liquidated: <span id="statMobs">0</span></div>
+            <div>Rotations Survived: <span id="statDays">0</span></div>
+        </div>
+
+        <div id="minimapContainer">
+            <canvas id="minimap" width="120" height="120"></canvas>
+        </div>
+
+        <div class="status-bars-wrapper">
+            <div class="stat-bar-group">
+                <label>VITALITY H-100</label>
+                <div class="bar-container"><div id="healthFill" class="bar-fill"></div></div>
+            </div>
+            <div class="stat-bar-group">
+                <label>NUTRITION CAL-200</label>
+                <div class="bar-container"><div id="hungerFill" class="bar-fill"></div></div>
+            </div>
+        </div>
+
+        <div id="xpCalibratorLayout">
+            <div id="xpBarContainer"><div id="xpFill"></div></div>
+            <div id="xpLevelDisplay">Level 0</div>
+        </div>
+        
+        <div id="hotbarContainer"></div>
+    </div>
+
+    <div id="containerWindowsOverlay" class="hidden">
+        
+        <div id="inventoryWindow" class="game-window hidden">
+            <button class="close-btn">&times;</button>
+            <div class="window-title">Player Core Inventory</div>
+            <div class="inventory-split-layout">
+                <div class="armor-column">
+                    <div class="inv-section-title">Defensive Plate</div>
+                    <div id="armorGrid" class="grid-container"></div>
+                </div>
+                <div class="cargo-column">
+                    <div class="inv-section-title">Cargo Inventory Bays</div>
+                    <div id="mainInvGrid" class="grid-container"></div>
+                </div>
+            </div>
+            <div class="inv-section-title alignment-center">Primary Hotbar Interface</div>
+            <div id="containerHotbarGrid" class="grid-container"></div>
+        </div>
+
+        <div id="furnaceWindow" class="game-window hidden">
+            <button class="close-btn">&times;</button>
+            <div class="window-title">Thermal Smelting Furnace</div>
+            <div class="processing-layout">
+                <div class="furnace-chambers-stack">
+                    <div id="furnaceInput" class="slot" data-slot-type="furnaceInput"></div>
+                    <div class="chamber-spacer"></div>
+                    <div id="furnaceFuel" class="slot" data-slot-type="furnaceFuel"></div>
+                </div>
+                <div id="furnaceProgressArrow" class="arrow-indicator">➔</div>
+                <div id="furnaceOutput" class="slot" data-slot-type="furnaceOutput"></div>
+            </div>
+        </div>
+
+        <div id="craftingWindow" class="game-window hidden">
+            <button class="close-btn">&times;</button>
+            <div class="window-title">Structural Construction Assembler</div>
+            <div class="processing-layout">
+                <div id="craftingGrid" class="grid-container"></div>
+                <div class="arrow-indicator active-green">➔</div>
+                <div id="craftingOutput" class="slot" data-slot-type="craftingOutput"></div>
+            </div>
+        </div>
+
+        <div id="enchantingWindow" class="game-window hidden">
+            <button class="close-btn">&times;</button>
+            <div class="window-title">Quantum Enchanting Core</div>
+            <div class="processing-layout column-flow">
+                <div class="altar-input-row">
+                    <div id="enchantInput" class="slot" data-slot-type="enchantInput"></div>
+                    <button id="enchantBtn">Infuse Weapon (-5 Levels)</button>
+                </div>
+                <div id="enchantStatus">Ready to receive equipment profiles...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="draggingItemProxy" class="hidden">
+        <span class="proxy-icon"></span>
+        <span id="draggingCountProxy"></span>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

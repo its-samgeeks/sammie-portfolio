@@ -1,0 +1,732 @@
+/* =====================================
+   RESET & GLOBALS
+===================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --bg:#060814;
+    --bg2:#101830;
+    --cyan:#55e9ff;
+    --cyan-soft:rgba(85,233,255,.25);
+    --pink:#ff5ee5;
+    --yellow:#ffe56b;
+    --green:#7cff88;
+    --red:#ff6b6b;
+
+    --hud-height:70px;
+
+    --board-width:min(95vw, 520px);
+    --board-height:min(88vh, 900px);
+
+    --lane-border:rgba(255,255,255,.08);
+
+    --hit-line-height:6px;
+    --mobile-size:80px;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at top,
+        var(--bg2),
+        var(--bg));
+    color:white;
+    user-select:none;
+}
+
+/* Beat pulse */
+body.beat-pulse{
+    animation:beatPulse .25s ease;
+}
+
+@keyframes beatPulse{
+    0%{
+        filter:brightness(1);
+    }
+    50%{
+        filter:brightness(1.15);
+    }
+    100%{
+        filter:brightness(1);
+    }
+}
+
+/* =====================================
+   SCREENS
+===================================== */
+.screen{
+    position:fixed;
+    inset:0;
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+.screen.active{
+    display:flex;
+}
+
+/* =====================================
+   MENU CARDS
+===================================== */
+.menu-card,
+.overlay-card{
+    width:min(95vw, 500px);
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    backdrop-filter:blur(14px);
+
+    border-radius:24px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:
+        0 0 40px rgba(0,0,0,.35),
+        0 0 30px rgba(85,233,255,.12);
+}
+
+.game-title{
+    font-size:clamp(2.5rem,7vw,4.5rem);
+
+    color:var(--cyan);
+
+    letter-spacing:4px;
+
+    text-shadow:
+        0 0 10px var(--cyan),
+        0 0 30px var(--cyan);
+}
+
+.subtitle{
+    margin-top:10px;
+    opacity:.75;
+}
+
+.highscore-box{
+    margin-top:25px;
+
+    font-size:1.1rem;
+
+    color:var(--yellow);
+}
+
+.menu-section{
+    margin-top:28px;
+}
+
+.menu-section label{
+    display:block;
+    margin-bottom:10px;
+}
+
+select,
+input[type="range"]{
+    width:100%;
+}
+
+select{
+    padding:12px;
+
+    border-radius:12px;
+
+    border:none;
+
+    background:#15203d;
+
+    color:white;
+}
+
+#offsetValue{
+    display:block;
+    margin-top:10px;
+    color:var(--cyan);
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+.button-group{
+    display:flex;
+    gap:12px;
+    margin-top:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+button{
+    cursor:pointer;
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:14px 24px;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    background:linear-gradient(
+        135deg,
+        var(--cyan),
+        #2bb4ff
+    );
+
+    color:#04131d;
+
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 0 20px var(--cyan);
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+/* =====================================
+   INSTRUCTIONS
+===================================== */
+.instructions{
+    margin-top:35px;
+    text-align:left;
+}
+
+.instructions h2{
+    margin-bottom:16px;
+}
+
+.instructions ul{
+    margin-left:20px;
+    line-height:1.8;
+}
+
+.key-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+
+    margin-bottom:20px;
+}
+
+.key-box{
+    width:55px;
+    height:55px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:14px;
+
+    border:2px solid var(--cyan);
+
+    background:rgba(255,255,255,.05);
+
+    box-shadow:
+        0 0 20px var(--cyan-soft);
+}
+
+/* =====================================
+   GAME SCREEN
+===================================== */
+#gameScreen{
+    flex-direction:column;
+}
+
+/* HUD */
+#hud{
+    position:absolute;
+
+    top:0;
+    left:0;
+    right:0;
+
+    height:var(--hud-height);
+
+    display:flex;
+    justify-content:space-evenly;
+    align-items:center;
+
+    background:rgba(0,0,0,.2);
+
+    backdrop-filter:blur(12px);
+
+    z-index:50;
+}
+
+.hud-item{
+    text-align:center;
+    font-size:.95rem;
+}
+
+.hud-item span{
+    display:block;
+
+    margin-top:4px;
+
+    font-size:1.3rem;
+
+    color:var(--cyan);
+
+    text-shadow:0 0 12px var(--cyan);
+}
+
+/* =====================================
+   HEALTH
+===================================== */
+#healthContainer{
+    position:absolute;
+
+    top:80px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:min(90vw,400px);
+
+    height:16px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.08);
+
+    z-index:40;
+}
+
+#healthBar{
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        var(--green),
+        #59ffce
+    );
+
+    transition:width .2s ease;
+}
+
+/* =====================================
+   GAME BOARD
+===================================== */
+#gameBoard{
+    position:relative;
+
+    margin-top:80px;
+
+    width:var(--board-width);
+
+    height:var(--board-height);
+
+    display:flex;
+
+    overflow:hidden;
+
+    border-radius:28px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:rgba(255,255,255,.03);
+
+    box-shadow:
+        0 0 50px rgba(0,0,0,.45),
+        0 0 35px rgba(85,233,255,.08);
+}
+
+.lane{
+    flex:1;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-left:1px solid var(--lane-border);
+}
+
+.lane:first-child{
+    border-left:none;
+}
+
+/* Active lane glow */
+.lane.active{
+    background:rgba(85,233,255,.08);
+
+    box-shadow:
+        inset 0 0 40px rgba(85,233,255,.25);
+}
+
+.lane-label{
+    position:absolute;
+
+    bottom:15px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:50px;
+    height:50px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.06);
+
+    border:2px solid var(--cyan);
+
+    color:var(--cyan);
+
+    font-weight:700;
+
+    z-index:5;
+}
+
+/* =====================================
+   NOTES
+===================================== */
+.note{
+    position:absolute;
+
+    left:10%;
+
+    width:80%;
+
+    height:24px;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        white,
+        var(--cyan)
+    );
+
+    box-shadow:
+        0 0 20px var(--cyan),
+        0 0 40px rgba(85,233,255,.4);
+}
+
+/* Hold notes */
+.note.hold{
+    border-radius:14px;
+}
+
+.note-tail{
+    position:absolute;
+
+    top:100%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:18px;
+
+    background:rgba(85,233,255,.45);
+
+    border-radius:999px;
+
+    box-shadow:
+        0 0 16px var(--cyan);
+}
+
+/* =====================================
+   HIT LINE
+===================================== */
+#hitLine{
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    bottom:90px;
+
+    height:var(--hit-line-height);
+
+    background:var(--cyan);
+
+    box-shadow:
+        0 0 20px var(--cyan),
+        0 0 40px var(--cyan);
+
+    z-index:20;
+}
+
+/* =====================================
+   JUDGEMENT
+===================================== */
+#judgementText{
+    position:absolute;
+
+    top:35%;
+
+    left:50%;
+
+    transform:
+        translateX(-50%)
+        scale(.8);
+
+    font-size:3rem;
+
+    font-weight:900;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:60;
+
+    text-shadow:
+        0 0 20px currentColor;
+}
+
+#judgementText.show{
+    animation:judgePop .4s ease;
+}
+
+@keyframes judgePop{
+    0%{
+        opacity:0;
+        transform:
+            translateX(-50%)
+            scale(.6);
+    }
+
+    30%{
+        opacity:1;
+        transform:
+            translateX(-50%)
+            scale(1.2);
+    }
+
+    100%{
+        opacity:0;
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+}
+
+/* =====================================
+   COMBO POPUP
+===================================== */
+#comboPopup{
+    position:absolute;
+
+    top:47%;
+
+    left:50%;
+
+    transform:
+        translateX(-50%)
+        scale(.7);
+
+    opacity:0;
+
+    color:var(--yellow);
+
+    font-size:2rem;
+
+    font-weight:800;
+
+    pointer-events:none;
+
+    text-shadow:
+        0 0 20px var(--yellow);
+
+    z-index:60;
+}
+
+#comboPopup.show{
+    animation:comboPop .35s ease;
+}
+
+@keyframes comboPop{
+    0%{
+        opacity:0;
+        transform:
+            translateX(-50%)
+            scale(.7);
+    }
+
+    50%{
+        opacity:1;
+        transform:
+            translateX(-50%)
+            scale(1.15);
+    }
+
+    100%{
+        opacity:0;
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+}
+
+/* =====================================
+   PARTICLES
+===================================== */
+#particleContainer{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:30;
+}
+
+.particle{
+    position:absolute;
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:var(--cyan);
+
+    box-shadow:
+        0 0 12px var(--cyan);
+
+    animation:particleFade .5s linear forwards;
+}
+
+@keyframes particleFade{
+    from{
+        opacity:1;
+        transform:translate(0,0) scale(1);
+    }
+
+    to{
+        opacity:0;
+        transform:translate(var(--dx), var(--dy))
+                   scale(0);
+    }
+}
+
+/* =====================================
+   SCREEN SHAKE
+===================================== */
+#gameBoard.shake{
+    animation:shake .25s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    20%{transform:translateX(-8px);}
+    40%{transform:translateX(8px);}
+    60%{transform:translateX(-5px);}
+    80%{transform:translateX(5px);}
+    100%{transform:translateX(0);}
+}
+
+/* =====================================
+   MOBILE CONTROLS
+===================================== */
+#mobileControls{
+    display:none;
+
+    gap:12px;
+
+    margin-top:18px;
+}
+
+.mobileKey{
+    width:var(--mobile-size);
+    height:var(--mobile-size);
+
+    border-radius:20px;
+
+    font-size:1.4rem;
+}
+
+/* =====================================
+   PAUSE OVERLAY
+===================================== */
+#pauseOverlay{
+    position:fixed;
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.45);
+
+    z-index:100;
+}
+
+#pauseOverlay.active{
+    display:flex;
+}
+
+/* =====================================
+   RESULTS
+===================================== */
+.results{
+    margin-top:30px;
+    line-height:2;
+    font-size:1.15rem;
+}
+
+.results span{
+    color:var(--cyan);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+@media (max-width:768px){
+
+    :root{
+        --board-width:100vw;
+        --board-height:72vh;
+    }
+
+    #hud{
+        font-size:.8rem;
+    }
+
+    .hud-item span{
+        font-size:1rem;
+    }
+
+    #judgementText{
+        font-size:2.2rem;
+    }
+
+    #comboPopup{
+        font-size:1.6rem;
+    }
+
+    #mobileControls{
+        display:flex;
+    }
+
+    .menu-card{
+        padding:25px;
+    }
+}

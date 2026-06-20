@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuel Joseph | Personal Arcade & Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen flex flex-col">
+
+    <header class="py-10 text-center bg-gray-950 border-b border-gray-800 shadow-xl">
+        <h1 class="text-4xl font-extrabold tracking-wider text-indigo-400">MY CREATIVE HUB</h1>
+        <p class="text-gray-400 mt-2">Web Games & 3D Model Portfolio</p>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto p-6 grow">
+        
+        <section class="mb-16 bg-gradient-to-r from-gray-950 to-gray-850 rounded-2xl p-8 border border-gray-800 shadow-2xl flex flex-col md:flex-row items-center gap-8">
+            
+            <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-indigo-500 shadow-lg shadow-indigo-500/20 shrink-0">
+                <img src="assets/images/profile.jpeg" alt="Samuel Joseph" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="text-center md:text-left grow">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <h2 class="text-3xl font-extrabold text-white tracking-wide">Samuel Joseph 👋</h2>
+                    <span class="text-xs font-mono bg-indigo-500/10 text-indigo-400 px-3 py-1 rounded-full border border-indigo-500/20 self-center md:self-auto">
+                        Spawned: May 10, 2007
+                    </span>
+                </div>
+                
+                <p class="text-indigo-400 font-medium text-sm mt-1">
+                    🚀 Currently Studying: <span class="text-gray-300">BA. Multimedia & Gaming @ Amity University Mumbai</span>
+                </p>
+
+                <p class="text-gray-400 mt-4 text-base leading-relaxed max-w-2xl">
+                    Welcome to my little corner of the internet! I spend my time building web experiences, tweaking 3D models, and figuring out game logic. If a game below breaks, let's just pretend it's an "undocumented feature." 
+                </p>
+
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-900/50 p-4 rounded-xl border border-gray-800/60 max-w-xl">
+                    <div>
+                        <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-1">✅ Buffs (Likes)</h4>
+                        <ul class="text-sm text-gray-300 space-y-0.5">
+                            <li>• Volleyball 🏐</li>
+                            <li>• Gaming with friends 🎮</li>
+                            <li>• My bed (unmatched comfort) 🛌</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-rose-400 uppercase tracking-widest mb-1">❌ Debuffs (Dislikes)</h4>
+                        <ul class="text-sm text-gray-300 space-y-0.5">
+                            <li>• People (just a tiny bit) 👥</li>
+                            <li>• Absolute heat 🥵</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-gray-200 mb-6 flex items-center gap-2">
+                <span>🕹️</span> My Web Games Arcade
+            </h2>
+            
+            <div id="arcade-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-gray-200 mb-6 flex items-center gap-2">
+                <span>🎨</span> 3D Art Gallery
+            </h2>
+            
+            <div id="model-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-950 text-center py-6 border-t border-gray-800 text-gray-500 text-sm">
+        &copy; 2026 Code & Art Portfolio. Hosted on GitHub Pages.
+    </footer>
+
+    <script src="js/game.js"></script>
+    <script src="js/gallery.js"></script>
+</body>
+</html>

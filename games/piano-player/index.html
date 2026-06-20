@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Rhythm Piano</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =========================
+         START MENU
+    ========================== -->
+    <div id="menuScreen" class="screen active">
+
+        <div class="menu-card">
+
+            <h1 class="game-title">
+                NEON RHYTHM
+            </h1>
+
+            <p class="subtitle">
+                A Synthesized Piano Rhythm Experience
+            </p>
+
+            <div class="highscore-box">
+                Best Score:
+                <span id="bestScore">0</span>
+            </div>
+
+            <div class="menu-section">
+
+                <label for="difficulty">
+                    Difficulty
+                </label>
+
+                <select id="difficulty">
+                    <option value="easy">
+                        Easy
+                    </option>
+
+                    <option value="medium" selected>
+                        Medium
+                    </option>
+
+                    <option value="hard">
+                        Hard
+                    </option>
+                </select>
+
+            </div>
+
+            <div class="menu-section">
+
+                <label for="offsetSlider">
+                    Timing Calibration
+                </label>
+
+                <input
+                    type="range"
+                    id="offsetSlider"
+                    min="-150"
+                    max="150"
+                    value="0"
+                    step="5"
+                >
+
+                <span id="offsetValue">
+                    0 ms
+                </span>
+
+            </div>
+
+            <div class="button-group">
+
+                <button id="startButton">
+                    Start Game
+                </button>
+
+                <button id="fullscreenButton">
+                    Fullscreen
+                </button>
+
+            </div>
+
+            <div class="instructions">
+
+                <h2>Controls</h2>
+
+                <div class="key-row">
+
+                    <div class="key-box">
+                        D
+                    </div>
+
+                    <div class="key-box">
+                        F
+                    </div>
+
+                    <div class="key-box">
+                        J
+                    </div>
+
+                    <div class="key-box">
+                        K
+                    </div>
+
+                </div>
+
+                <ul>
+                    <li>Hit notes at the glowing line.</li>
+                    <li>Build combos to maximize score.</li>
+                    <li>Perfect timing increases accuracy.</li>
+                    <li>ESC pauses the game.</li>
+                    <li>Missing notes reduces health.</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         GAME SCREEN
+    ========================== -->
+    <div id="gameScreen" class="screen">
+
+        <!-- HUD -->
+        <div id="hud">
+
+            <div class="hud-item">
+                Score
+                <span id="score">
+                    0
+                </span>
+            </div>
+
+            <div class="hud-item">
+                Combo
+                <span id="combo">
+                    0
+                </span>
+            </div>
+
+            <div class="hud-item">
+                Accuracy
+                <span id="accuracy">
+                    100%
+                </span>
+            </div>
+
+            <div class="hud-item">
+                Max Combo
+                <span id="maxCombo">
+                    0
+                </span>
+            </div>
+
+        </div>
+
+        <!-- HEALTH -->
+        <div id="healthContainer">
+
+            <div id="healthBar"></div>
+
+        </div>
+
+        <!-- GAME BOARD -->
+        <div id="gameBoard">
+
+            <div class="lane" data-lane="0">
+                <div class="lane-label">D</div>
+            </div>
+
+            <div class="lane" data-lane="1">
+                <div class="lane-label">F</div>
+            </div>
+
+            <div class="lane" data-lane="2">
+                <div class="lane-label">J</div>
+            </div>
+
+            <div class="lane" data-lane="3">
+                <div class="lane-label">K</div>
+            </div>
+
+            <!-- HIT LINE -->
+            <div id="hitLine"></div>
+
+            <!-- PARTICLES -->
+            <div id="particleContainer"></div>
+
+            <!-- JUDGEMENT -->
+            <div id="judgementText"></div>
+
+            <!-- COMBO POPUP -->
+            <div id="comboPopup"></div>
+
+        </div>
+
+        <!-- MOBILE CONTROLS -->
+        <div id="mobileControls">
+
+            <button class="mobileKey" data-key="d">
+                D
+            </button>
+
+            <button class="mobileKey" data-key="f">
+                F
+            </button>
+
+            <button class="mobileKey" data-key="j">
+                J
+            </button>
+
+            <button class="mobileKey" data-key="k">
+                K
+            </button>
+
+        </div>
+
+        <!-- PAUSE -->
+        <div id="pauseOverlay">
+
+            <div class="overlay-card">
+
+                <h2>
+                    Paused
+                </h2>
+
+                <p>
+                    Press ESC to continue.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         GAME OVER
+    ========================== -->
+    <div id="gameOverScreen" class="screen">
+
+        <div class="menu-card">
+
+            <h1>
+                Performance Complete
+            </h1>
+
+            <div class="results">
+
+                <p>
+                    Final Score:
+                    <span id="finalScore">
+                        0
+                    </span>
+                </p>
+
+                <p>
+                    Accuracy:
+                    <span id="finalAccuracy">
+                        0%
+                    </span>
+                </p>
+
+                <p>
+                    Max Combo:
+                    <span id="finalMaxCombo">
+                        0
+                    </span>
+                </p>
+
+                <p>
+                    Rank:
+                    <span id="finalRank">
+                        D
+                    </span>
+                </p>
+
+            </div>
+
+            <div class="button-group">
+
+                <button id="restartButton">
+                    Play Again
+                </button>
+
+                <button id="menuButton">
+                    Main Menu
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         SCRIPT
+    ========================== -->
+    <script src="script.js"></script>
+
+</body>
+</html>

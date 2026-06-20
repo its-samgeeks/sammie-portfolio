@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Retro Frogger Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui-header">
+            <div class="score-box">SCORE: <span id="current-score">0000</span></div>
+            <div class="score-box">HI-SCORE: <span id="high-score">0000</span></div>
+        </div>
+
+        <div id="screen-wrapper">
+            <div id="game-board">
+                <canvas id="fx-canvas"></canvas>
+                
+                <div id="frog" class="idle-bounce">
+                    <div class="frog-eye left"></div>
+                    <div class="frog-eye right"></div>
+                    <div class="frog-mouth"></div>
+                </div>
+                
+                </div>
+        </div>
+
+        <div id="mobile-controls">
+            <button class="ctrl-btn up" id="btn-up">▲</button>
+            <div class="ctrl-row">
+                <button class="ctrl-btn left" id="btn-left">◀</button>
+                <button class="ctrl-btn down" id="btn-down">▼</button>
+                <button class="ctrl-btn right" id="btn-right">▶</button>
+            </div>
+        </div>
+
+        <div id="controls-guide">
+            Use WASD, Arrow Keys, or On-Screen Buttons to Leap!
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

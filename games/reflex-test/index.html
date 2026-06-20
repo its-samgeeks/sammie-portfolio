@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction Time Tester</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div id="overlay"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main Game Container -->
+    <main class="game-container">
+
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <div class="card fade-in">
+                <h1>⚡ Reaction Time Tester</h1>
+
+                <div class="instructions">
+                    <p>Press <strong>Start</strong>.</p>
+
+                    <p>Watch the screen carefully.</p>
+
+                    <p>
+                        When the screen turns
+                        <span class="green-text">GREEN</span>,
+                        press <strong>SPACE</strong> as quickly as possible.
+                    </p>
+
+                    <p class="warning">
+                        Do NOT press SPACE before the green light appears.
+                    </p>
+                </div>
+
+                <div class="best-score-container">
+                    <span>🏆 Personal Best:</span>
+                    <span id="best-score">--</span>
+                </div>
+
+                <button id="start-btn" class="primary-btn">
+                    Start Game
+                </button>
+            </div>
+        </section>
+
+        <!-- Countdown / Gameplay Screen -->
+        <section id="game-screen" class="screen">
+
+            <div class="signal-card">
+
+                <div id="signal-circle" class="signal-circle idle"></div>
+
+                <h2 id="status-text">
+                    Get Ready...
+                </h2>
+
+                <p id="sub-status">
+                    Wait for the green signal.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+
+            <div class="card fade-in">
+
+                <h2 id="result-title">
+                    Your Reaction Time
+                </h2>
+
+                <div class="score-display">
+
+                    <div id="milliseconds" class="ms-score">
+                        0 ms
+                    </div>
+
+                    <div id="seconds" class="sec-score">
+                        0.000 seconds
+                    </div>
+
+                </div>
+
+                <div id="feedback" class="feedback">
+                    Great Job!
+                </div>
+
+                <div class="score-info">
+
+                    <div>
+                        Current Score:
+                        <span id="current-score">
+                            --
+                        </span>
+                    </div>
+
+                    <div>
+                        Personal Best:
+                        <span id="best-result">
+                            --
+                        </span>
+                    </div>
+
+                </div>
+
+                <button id="play-again-btn" class="primary-btn">
+                    Play Again
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

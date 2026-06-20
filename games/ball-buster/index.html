@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brick Breaker</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="ui">
+  <div id="score">Score: 0</div>
+  <div id="lives">Lives: 3</div>
+</div>
+
+<div id="startScreen" class="overlay">
+  <h1>Brick Breaker</h1>
+  <p>Press SPACE or Click to Start</p>
+</div>
+
+<div id="gameOverScreen" class="overlay hidden">
+  <h1>Game Over</h1>
+  <p id="finalScore"></p>
+  <p>Press SPACE to Restart</p>
+</div>
+
+<div id="gameWrapper">
+  <canvas id="gameCanvas"></canvas>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

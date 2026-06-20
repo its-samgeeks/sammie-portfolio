@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neon Space Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="ui">
+    <div class="top-bar">
+      <div>SCORE: <span id="score">0</span></div>
+      <div>HIGH: <span id="highScore">0</span></div>
+      <div>WAVE: <span id="wave">1</span></div>
+    </div>
+
+    <div class="health-container">
+      <div id="healthBar"></div>
+    </div>
+
+    <div id="bossContainer">
+      <div id="bossBar"></div>
+    </div>
+  </div>
+
+  <div id="menu">
+    <h1>NEON SPACE RUNNER</h1>
+    <p>Move: A/D or Arrow Keys</p>
+    <p>Shoot: SPACE</p>
+    <button id="startBtn">START GAME</button>
+  </div>
+
+  <div id="gameOver">
+    <h1>GAME OVER</h1>
+    <p>Final Score: <span id="finalScore"></span></p>
+    <p>High Score: <span id="finalHigh"></span></p>
+    <p>Time Survived: <span id="timeSurvived"></span>s</p>
+    <button id="restartBtn">RESTART</button>
+  </div>
+
+  <div id="mobileControls">
+    <button id="leftBtn">◀</button>
+    <button id="shootBtn">●</button>
+    <button id="rightBtn">▶</button>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
